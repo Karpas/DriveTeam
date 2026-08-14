@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  ŹRÓDŁO grafiki Open Graph (podglądu linku). Rozmiar: 1200 × 630.
+  Po każdej zmianie wyrenderuj ponownie do assets/og-image.jpg:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+    --headless --disable-gpu --hide-scrollbars --screenshot=assets/og-image.png \
+    --window-size=1200,630 --default-background-color=00000000 \
+    --virtual-time-budget=8000 assets/og-image.html
+  sips -s format jpeg -s formatOptions 82 assets/og-image.png --out assets/og-image.jpg
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    background: #08090c;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+
+  /* --- zdjęcie po prawej + wygaszenie w tło --- */
+  .photo {
+    position: absolute;
+    inset: 0 0 0 46%;
+    background: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1920&q=80') center 44% / cover;
+  }
+  .photo::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, #08090c 0%, rgba(8,9,12,.92) 22%, rgba(8,9,12,.45) 62%, rgba(8,9,12,.6) 100%),
+      linear-gradient(180deg, rgba(8,9,12,.62) 0%, rgba(8,9,12,.12) 42%, rgba(8,9,12,.8) 100%);
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(58% 70% at 22% 45%, rgba(31,109,255,.30), transparent 68%);
+  }
+  /* akcent — ukośna kreska w rytmie belek z logo */
+  .accent {
+    position: absolute;
+    top: 0; bottom: 0; left: 44%;
+    width: 4px;
+    background: linear-gradient(180deg, transparent 0%, rgba(31,109,255,.85) 38%, rgba(31,109,255,.85) 62%, transparent 100%);
+    transform: skewX(-22deg);
+    filter: blur(.3px);
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 62px 64px 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 760px;
+  }
+
+  /* ===== LOGO ===== */
+  .logo { display: inline-flex; flex-direction: column; line-height: 1; font-family: 'Archivo', sans-serif; font-size: 54px; }
+  .logo-row { display: flex; align-items: center; gap: .28em; }
+  .logo-bars { display: flex; flex-direction: column; gap: .14em; }
+  .logo-bar { display: block; height: .12em; border-radius: .06em; transform: skewX(-22deg); }
+  .logo-bar-1 { width: .72em; background: #fff; }
+  .logo-bar-2 { width: 1em;   background: #1f6dff; }
+  .logo-bar-3 { width: .55em; background: #fff; }
+  .logo-dt { font-weight: 900; font-style: italic; letter-spacing: -.045em; }
+  .logo-name { font-weight: 800; font-style: italic; font-size: .4em; letter-spacing: .02em; margin-left: .15em; margin-top: .12em; color: #fff; }
+  .logo-subtitle {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 13px; letter-spacing: .34em; color: #5d8bff; font-weight: 700;
+    margin-top: 16px;
+  }
+  .logo-subtitle .line { width: 30px; height: 2px; background: #1f6dff; display: block; }
+
+  /* ===== NAGŁÓWEK ===== */
+  h1 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 62px;
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    margin: 0 0 20px;
+  }
+  h1 .blue { color: #1f6dff; }
+  .tagline {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 21px;
+    letter-spacing: .14em;
+    margin: 0;
+    color: #fff;
+  }
+  .tagline .blue { color: #1f6dff; }
+
+  /* ===== STOPKA KARTY ===== */
+  .footer { display: flex; align-items: center; gap: 22px; }
+  .phone {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #1f6dff; color: #fff;
+    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 27px;
+    letter-spacing: .01em;
+    padding: 15px 26px; border-radius: 15px;
+    box-shadow: 0 14px 38px rgba(31,109,255,.42);
+  }
+  .badges { display: flex; flex-direction: column; gap: 7px; }
+  .badge {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 16px; font-weight: 600; color: #c4ccd8; letter-spacing: .01em;
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #1f6dff; flex: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="photo"></div>
+  <div class="glow"></div>
+  <div class="accent"></div>
+
+  <div class="content">
+
+    <div class="logo">
+      <div class="logo-row">
+        <div class="logo-bars">
+          <i class="logo-bar logo-bar-1"></i>
+          <i class="logo-bar logo-bar-2"></i>
+          <i class="logo-bar logo-bar-3"></i>
+        </div>
+        <div class="logo-dt"><span style="color:#1f6dff">D</span><span style="color:#fff">T</span></div>
+      </div>
+      <div class="logo-name">DRIVETEAM</div>
+      <div class="logo-subtitle">
+        <span class="line"></span>ALEKSANDRA JAROSZEWSKA
+      </div>
+    </div>
+
+    <div>
+      <h1>Transport i przeprowadzki<br><span class="blue">w całej Polsce</span></h1>
+      <p class="tagline"><span>SZYBKO.</span> <span class="blue">SPRAWNIE.</span> <span>WYGODNIE.</span></p>
+    </div>
+
+    <div class="footer">
+      <span class="phone">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        537 004 879
+      </span>
+      <div class="badges">
+        <span class="badge"><span class="dot"></span>Baza w Łodzi &middot; obsługujemy całą Polskę</span>
+        <span class="badge"><span class="dot"></span>Przeprowadzki &middot; montaż mebli &middot; utylizacja</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
